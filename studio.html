@@ -113,7 +113,7 @@ textarea.code{display:block;width:100%;height:185px;resize:vertical;border:0;out
         "const loader=document.createElement('script');loader.src='https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js';" +
         "loader.onload=async function(){try{py=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/'});py.setStdout({batched:function(text){send('stdout',{text:text})}});py.setStderr({batched:function(text){send('stderr',{text:text})}});send('ready')}catch(error){send('load-error',{text:String(error)})}};" +
         "loader.onerror=function(){send('load-error',{text:'تعذر تحميل مفسر Python. تحقق من اتصال الإنترنت ثم أعد المحاولة.'})};document.head.appendChild(loader);";
-      const endScript='<'+String.fromCharCode(92)+'/script>';
+      const endScript='<'+String.fromCharCode(47)+'script>';
       pythonFrame.srcdoc='<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+csp+'"><title>Python runtime</title></head><body><script>'+childScript+endScript+'</body></html>';
       pythonFrame.onerror=()=>{if(rejectPythonReady)rejectPythonReady(new Error('تعذر إنشاء بيئة Python المعزولة.'));};
       document.body.appendChild(pythonFrame);
