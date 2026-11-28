@@ -1,9 +1,6 @@
 import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs";
 
-let pyodideInstance = null;
-
 const pyodideReady = loadPyodide().then((pyodide) => {
-  pyodideInstance = pyodide;
   pyodide.setStdout({
     batched(text) {
       self.postMessage({ type: "stdout", text });
