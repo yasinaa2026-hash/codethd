@@ -22,14 +22,15 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 <header><div class="wrap top"><a class="brand" href="index.html">⌘ CodeTHD</a><a class="btn" href="studio.html">افتح المحرر ←</a></div></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">CODETHD LANGUAGE LIBRARY</div><h1>اللغات المدعومة</h1><p>هذه هي التقنيات التي يمكن تشغيلها في المحرر الحالي مباشرة من المتصفح. لن نعرض لغات تحتاج إلى خادم غير متوفر.</p></section>
-<div class="toolbar"><input id="search" class="search" type="search" placeholder="ابحث عن HTML أو CSS أو JavaScript"><span class="count" id="count">٣ لغات مدعومة</span></div>
+<div class="toolbar"><input id="search" class="search" type="search" placeholder="ابحث عن HTML أو CSS أو JavaScript"><span class="count" id="count">٤ لغات مدعومة</span></div>
 <div class="grid" id="grid">
 <a class="card" href="studio.html?lang=HTML" data-name="html"><span class="icon">5</span><h2>HTML</h2><p>لبناء هيكل الصفحة وإضافة النصوص والصور والأزرار.</p><span class="status">✓ تشغيل مباشر</span></a>
 <a class="card" href="studio.html?lang=CSS" data-name="css"><span class="icon">3</span><h2>CSS</h2><p>لتنسيق الصفحة وتحديد الألوان والخطوط والمسافات.</p><span class="status">✓ تشغيل مباشر</span></a>
 <a class="card" href="studio.html?lang=JavaScript" data-name="javascript"><span class="icon">JS</span><h2>JavaScript</h2><p>لإضافة التفاعل وتشغيل الأوامر والمنطق البرمجي.</p><span class="status">✓ تشغيل مباشر</span></a>
+<a class="card" href="studio.html?lang=Python" data-name="python"><span class="icon">Py</span><h2>Python</h2><p>لتعلّم البرمجة وتشغيل الكود داخل المتصفح.</p><span class="status">✓ مفسّر داخل المتصفح</span></a>
 </div>
 </main>
-<footer><div class="wrap">CodeTHD — HTML · CSS · JavaScript</div></footer>
+<footer><div class="wrap">CodeTHD — تصميم وتطوير: ياسين الفاطمي · HTML · CSS · JavaScript · Python</div></footer>
 <script>
 const search=document.getElementById('search'),cards=[...document.querySelectorAll('.card')],count=document.getElementById('count');
 search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();let visible=0;cards.forEach(card=>{const show=card.dataset.name.includes(q)||card.textContent.toLowerCase().includes(q);card.hidden=!show;if(show)visible++;});count.textContent=visible+' من 3 لغات مدعومة';});
