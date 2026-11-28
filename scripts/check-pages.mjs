@@ -8,6 +8,7 @@ const pages = [
   "index.html",
   "studio.html",
   "languages.html",
+  "python.html",
   "language.html",
   "projects.html",
   "community.html",
@@ -16,8 +17,10 @@ const pages = [
 const errors = [];
 const requiredEditorIds = [
   "htmlCode", "cssCode", "jsCode", "runBtn", "saveBtn", "downloadBtn",
-  "copyBtn", "resetBtn", "preview", "consoleOutput", "clearConsoleBtn", "pythonCode", "runPythonBtn", "downloadPythonBtn"
+  "copyBtn", "resetBtn", "preview", "consoleOutput", "clearConsoleBtn"
 ];
+
+if (!fs.existsSync(path.join(root, "python-worker.js"))) errors.push("python-worker.js: worker file is missing");
 
 for (const page of pages) {
   if (!fs.existsSync(path.join(root, page))) {
