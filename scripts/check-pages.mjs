@@ -16,7 +16,7 @@ const pages = [
 const errors = [];
 const requiredEditorIds = [
   "htmlCode", "cssCode", "jsCode", "runBtn", "saveBtn", "downloadBtn",
-  "copyBtn", "resetBtn", "preview", "consoleOutput", "clearConsoleBtn"
+  "copyBtn", "resetBtn", "preview", "consoleOutput", "clearConsoleBtn", "pythonCode", "runPythonBtn", "downloadPythonBtn"
 ];
 
 for (const page of pages) {
