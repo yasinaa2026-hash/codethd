@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08111f">
+<meta name="description" content="مختبر Python مستقل في CodeTHD مع تشغيل داخل المتصفح.">
+<title>مختبر Python — CodeTHD</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--panel2:#17263d;--text:#eef5fc;--muted:#9badc4;--line:rgba(151,179,211,.16);--accent:#54e0b0;--bad:#ff8585;--warn:#f2c66d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0,rgba(44,180,145,.15),transparent 34%),radial-gradient(ellipse at 94% 16%,rgba(75,128,220,.10),transparent 28%),var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Tahoma,sans-serif}
+button,a,select,textarea{font:inherit}
+a{color:inherit;text-decoration:none}
+header{height:68px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 max(16px,calc((100vw - 1320px)/2));border-bottom:1px solid var(--line);background:rgba(8,17,31,.92);backdrop-filter:blur(15px)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--accent);font-weight:950;font-size:1.12rem}
+.brandmark{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:rgba(84,224,176,.12);border:1px solid rgba(84,224,176,.2)}
+.nav{display:flex;gap:8px;align-items:center}
+.btn{min-height:39px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 13px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font-size:.78rem;font-weight:850;cursor:pointer;transition:.18s}
+.btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,#72f0c6,#25bd91);border-color:transparent;color:#04271d}
+.btn.danger{border-color:rgba(255,133,133,.25);color:#ffaaaa}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+main{width:min(1320px,calc(100% - 32px));margin:auto;padding:28px 0 45px}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.eyebrow{color:var(--accent);font-size:.7rem;letter-spacing:.14em;font-weight:950}
+h1{font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-.045em;margin:7px 0}
+.intro p{color:var(--muted);line-height:1.8;margin:0;max-width:700px}
+.pill{white-space:nowrap;border:1px solid rgba(84,224,176,.22);border-radius:99px;padding:8px 12px;color:var(--accent);font-size:.72rem;font-weight:900;background:rgba(84,224,176,.06)}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(16,29,48,.78);margin-bottom:14px}
+.toolbar-spacer{flex:1}
+select{height:39px;min-width:155px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:.76rem}
+.status{color:var(--muted);font-size:.74rem}
+.workspace{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(290px,.88fr);gap:14px;align-items:start}
+.panel{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:linear-gradient(150deg,var(--panel),#0e192a);box-shadow:0 15px 38px rgba(0,0,0,.13)}
+.panel-head{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:rgba(8,17,31,.38)}
+.file{display:flex;align-items:center;gap:9px;font-size:.82rem;font-weight:900;direction:ltr}
+.file-dot{width:9px;height:9px;border-radius:50%;background:#72a6f4}
+.panel-head small{color:var(--muted);font-size:.7rem}
+textarea.code{display:block;width:100%;min-height:475px;resize:vertical;border:0;outline:0;background:#0a1423;color:#e1ebf8;padding:18px;direction:ltr;text-align:left;white-space:pre;tab-size:4;font:14px/1.75 ui-monospace,SFMono-Regular,Consolas,monospace;caret-color:var(--accent)}
+textarea.code:focus{box-shadow:inset 0 0 0 1px rgba(84,224,176,.3)}
+.examples{display:flex;align-items:center;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:.72rem}
+.output{margin:0;min-height:380px;max-height:580px;overflow:auto;padding:16px;background:#091321;color:#d7e6f7;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;font:13px/1.75 ui-monospace,Consolas,monospace}
+.output .muted{color:#8297b0}
+.outputbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 13px;border-top:1px solid var(--line);color:var(--muted);font-size:.7rem}
+.message{margin-top:14px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:rgba(16,29,48,.65);color:var(--muted);font-size:.76rem;line-height:1.9}
+.message strong{color:var(--text)}
+.shortcuts{margin-top:10px;color:var(--muted);font-size:.7rem}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}textarea.code{min-height:370px}.output{min-height:260px}}
+@media(max-width:560px){header{padding:0 10px;height:62px}.nav .optional{display:none}main{width:calc(100% - 20px);padding-top:20px}.intro{align-items:flex-start;flex-direction:column}.toolbar{gap:6px;padding:9px}.toolbar-spacer{display:none}.btn{padding:0 9px;font-size:.71rem}.toolbar .status{width:100%}textarea.code{min-height:320px;font-size:12px}.panel-head{padding:8px 10px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="brandmark">Py</span> CodeTHD</a>
+  <nav class="nav"><a class="btn optional" href="index.html">الرئيسية</a><a class="btn optional" href="languages.html">مكتبة اللغات</a><a class="btn" href="studio.html">HTML / CSS / JS</a></nav>
+</header>
+<main>
+  <section class="intro">
+    <div><div class="eyebrow">PYTHON WORKSPACE</div><h1>مختبر Python المستقل</h1><p>هذه صفحة Python فقط. اكتب كودك وشغّله داخل المتصفح، وشاهد النتائج والأخطاء في مساحة الإخراج.</p></div>
+    <span class="pill" id="runtimeBadge">Python · بيئة مستقلة</span>
+  </section>
+
+  <div class="toolbar">
+    <button class="btn primary" id="runBtn" type="button">▶ تشغيل Python</button>
+    <button class="btn danger" id="stopBtn" type="button" disabled>■ إيقاف</button>
+    <button class="btn" id="saveBtn" type="button">حفظ الآن</button>
+    <button class="btn" id="downloadBtn" type="button">تنزيل main.py</button>
+    <button class="btn" id="copyBtn" type="button">نسخ الكود</button>
+    <button class="btn" id="resetBtn" type="button">إعادة المثال</button>
+    <span class="toolbar-spacer"></span>
+    <span class="status" id="saveStatus">الحفظ التلقائي جاهز</span>
+  </div>
+
+  <section class="workspace">
+    <article class="panel">
+      <div class="panel-head">
+        <span class="file"><i class="file-dot"></i> main.py</span>
+        <div class="examples"><label for="exampleSelect">أمثلة جاهزة</label><select id="exampleSelect">
+          <option value="welcome">رسالة ترحيب</option>
+          <option value="loops">الحلقات والتكرار</option>
+          <option value="functions">الدوال</option>
+          <option value="lists">القوائم والمتوسط</option>
+        </select></div>
+      </div>
+      <textarea class="code" id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code">name = "Yasin"
+
+print("Welcome to CodeTHD!")
+print("Hello,", name)
+
+for number in range(1, 6):
+    print("Number:", number)
+
+print("Python is running in your browser.")</textarea>
+      <div class="outputbar"><span>Python 3 · Pyodide</span><span id="editorStatus">جاهز للكتابة</span></div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head"><strong>النتائج والأخطاء</strong><button class="btn" id="clearBtn" type="button">مسح النتائج</button></div>
+      <pre class="output" id="output" aria-live="polite"><span class="muted">اضغط تشغيل Python لمشاهدة النتيجة هنا.</span></pre>
+      <div class="outputbar"><span id="runStatus">لم يتم تشغيل الكود بعد</span><span id="outputType">Output</span></div>
+    </article>
+  </section>
+
+  <div class="message"><strong>مهم:</strong> يتم تشغيل Python بواسطة Pyodide داخل متصفحك، ويحتاج أول تشغيل إلى اتصال بالإنترنت لتحميل المفسّر. يُحفَظ الكود على هذا الجهاز فقط. زر الإيقاف ينهي بيئة التنفيذ إذا استمر البرنامج طويلاً.</div>
+  <div class="shortcuts">اختصار التشغيل: Ctrl + Enter · الحفظ التلقائي يعمل أثناء الكتابة.</div>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const STORAGE_KEY='codethd-python-workspace-v1';
+  const DEFAULT_CODE=$('code').value;
+  const examples={
+    welcome:'name = "Yasin"\\n\\nprint("Welcome to CodeTHD!")\\nprint("Hello,", name)\\n\\nfor number in range(1, 6):\\n    print("Number:", number)\\n\\nprint("Python is running in your browser.")',
+    loops:'for number in range(1, 11):\\n    print(number, "× 2 =", number * 2)',
+    functions:'def greet(name):\\n    return f"Hello, {name}! Welcome to Python."\\n\\nmessage = greet("Yasin")\\nprint(message)',
+    lists:'scores = [95, 88, 100, 91, 86]\\nprint("Scores:", scores)\\nprint("Total:", sum(scores))\\nprint("Average:", sum(scores) / len(scores))\\nprint("Highest:", max(scores))'
+  };
+  let worker=null;
+  let workerReady=null;
+  let isRunning=false;
+  let toastTimer=null;
+
+  function setStatus(text){$('runStatus').textContent=text;}
+  function appendOutput(text,kind){
+    const out=$('output');
+    if(out.querySelector('.muted'))out.textContent='';
+    const prefix=kind==='error'?'[ERROR] ':kind==='warn'?'[WARNING] ':kind==='result'?'[RESULT] ':'';
+    out.textContent+=(out.textContent? '\\n':'')+prefix+String(text);
+    out.scrollTop=out.scrollHeight;
+    $('outputType').textContent=kind==='error'?'Error':'Output';
+  }
+  function clearOutput(text){
+    $('output').textContent=text||'';
+    $('outputType').textContent='Output';
+  }
+  function notify(text){
+    $('saveStatus').textContent=text;
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>{$('saveStatus').textContent='الحفظ التلقائي جاهز';},2200);
+  }
+  function save(showMessage){
+    try{
+      localStorage.setItem(STORAGE_KEY,$('code').value);
+      if(showMessage)notify('تم حفظ كود Python على هذا الجهاز ✓');
+      return true;
+    }catch(error){
+      $('saveStatus').textContent='تعذّر الحفظ في المتصفح';
+      if(showMessage)appendOutput(error.message,'error');
+      return false;
+    }
+  }
+  function loadSaved(){
+    try{
+      const saved=localStorage.getItem(STORAGE_KEY);
+      if(saved!==null)$('code').value=saved;
+    }catch(_){}
+  }
+  function setRunning(value){
+    isRunning=value;
+    $('runBtn').disabled=value;
+    $('stopBtn').disabled=!value;
+  }
+  function closeWorker(){
+    if(worker){worker.terminate();worker=null;}
+    workerReady=null;
+  }
+  function createWorker(){
+    closeWorker();
+    const current=new Worker(new URL('python-worker.js',document.baseURI),{type:'module'});
+    worker=current;
+    workerReady=new Promise((resolve,reject)=>{
+      let settled=false;
+      current.addEventListener('message',event=>{
+        if(worker!==current)return;
+        const data=event.data||{};
+        if(data.type==='ready'){
+          if(!settled){settled=true;resolve(current);}
+          $('runtimeBadge').textContent='Python · جاهز';
+          return;
+        }
+        if(data.type==='fatal'){
+          const error=new Error(data.text||'تعذر تحميل مفسّر Python.');
+          if(!settled){settled=true;reject(error);}
+          appendOutput(error.message,'error');
+          $('runtimeBadge').textContent='تعذر تحميل Python';
+          setStatus('فشل تحميل المفسّر');
+          setRunning(false);
+          closeWorker();
+          return;
+        }
+        if(data.type==='stdout')appendOutput(data.text||'','log');
+        if(data.type==='stderr')appendOutput(data.text||'','warn');
+        if(data.type==='result')appendOutput(data.text,'result');
+        if(data.type==='error')appendOutput(data.text||'حدث خطأ في Python.','error');
+        if(data.type==='done'){
+          setRunning(false);
+          setStatus('انتهى التنفيذ');
+          $('editorStatus').textContent='تم التنفيذ';
+        }
+      });
+      current.addEventListener('error',event=>{
+        if(worker!==current)return;
+        const error=new Error(event.message||'حدث خطأ في بيئة Python.');
+        if(!settled){settled=true;reject(error);}
+        appendOutput(error.message,'error');
+        setStatus('توقفت بيئة Python بسبب خطأ');
+        setRunning(false);
+        closeWorker();
+      });
+    });
+    return workerReady;
+  }
+  async function runCode(){
+    if(isRunning)return;
+    save(false);
+    clearOutput('جارٍ تجهيز Python وتشغيل الكود...');
+    setRunning(true);
+    setStatus('جارٍ تحميل مفسّر Python عند الحاجة...');
+    $('editorStatus').textContent='قيد التشغيل';
+    try{
+      const current=worker&&workerReady?worker:createWorker();
+      const readyWorker=await current;
+      if(!isRunning||worker!==readyWorker)return;
+      readyWorker.postMessage({type:'run',code:$('code').value});
+      setStatus('الكود يعمل الآن');
+    }catch(error){
+      appendOutput(error.message||String(error),'error');
+      setStatus('لم يبدأ التنفيذ');
+      setRunning(false);
+      closeWorker();
+    }
+  }
+  function stopCode(){
+    if(!isRunning)return;
+    closeWorker();
+    setRunning(false);
+    setStatus('تم إيقاف التنفيذ');
+    $('runtimeBadge').textContent='Python · متوقف';
+    appendOutput('تم إنهاء بيئة التشغيل. اضغط تشغيل لبدء بيئة جديدة.','warn');
+  }
+  function downloadCode(){
+    const blob=new Blob([$('code').value],{type:'text/x-python;charset=utf-8'});
+    const url=URL.createObjectURL(blob),link=document.createElement('a');
+    link.href=url;link.download='main.py';document.body.appendChild(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  async function copyCode(){
+    try{await navigator.clipboard.writeText($('code').value);notify('تم نسخ كود Python ✓');}
+    catch(_){appendOutput('تعذر النسخ التلقائي. حدّد الكود وانسخه يدوياً.','warn');}
+  }
+  function resetCode(){
+    if(!confirm('هل تريد استعادة مثال البداية؟ سيتم استبدال الكود الحالي.'))return;
+    stopCode();
+    $('code').value=DEFAULT_CODE;
+    save(false);
+    clearOutput('تمت استعادة المثال. اضغط تشغيل للتجربة.');
+    $('editorStatus').textContent='مثال البداية';
+  }
+
+  $('runBtn').addEventListener('click',runCode);
+  $('stopBtn').addEventListener('click',stopCode);
+  $('saveBtn').addEventListener('click',()=>save(true));
+  $('downloadBtn').addEventListener('click',downloadCode);
+  $('copyBtn').addEventListener('click',copyCode);
+  $('resetBtn').addEventListener('click',resetCode);
+  $('clearBtn').addEventListener('click',()=>clearOutput('تم مسح النتائج.'));
+  $('code').addEventListener('input',()=>{save(false);$('editorStatus').textContent='تم حفظ التغييرات تلقائياً';});
+  $('code').addEventListener('keydown',event=>{
+    if(event.key==='Tab'){
+      event.preventDefault();
+      const start=$('code').selectionStart,end=$('code').selectionEnd;
+      $('code').setRangeText('    ',start,end,'end');
+      $('code').dispatchEvent(new Event('input'));
+    }
+  });
+  $('exampleSelect').addEventListener('change',event=>{
+    const chosen=examples[event.target.value];
+    if(!chosen)return;
+    if(isRunning)stopCode();
+    $('code').value=chosen;
+    save(false);
+    $('editorStatus').textContent='تم تحميل المثال';
+  });
+  document.addEventListener('keydown',event=>{
+    if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();runCode();}
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='s'){event.preventDefault();save(true);}
+  });
+  loadSaved();
+})();
+</script>
+</body>
+</html>
