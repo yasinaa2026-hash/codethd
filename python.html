@@ -83,7 +83,7 @@ textarea.code:focus{box-shadow:inset 0 0 0 1px rgba(84,224,176,.3)}
           <option value="lists">القوائم والمتوسط</option>
         </select></div>
       </div>
-      <textarea class="code" id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code">name = "Yasin"
+      <textarea class="code" id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code">name = "Student"
 
 print("Welcome to CodeTHD!")
 print("Hello,", name)
@@ -113,10 +113,10 @@ print("Python is running in your browser.")</textarea>
   const STORAGE_KEY='codethd-python-workspace-v1';
   const DEFAULT_CODE=$('code').value;
   const examples={
-    welcome:'name = "Yasin"\\n\\nprint("Welcome to CodeTHD!")\\nprint("Hello,", name)\\n\\nfor number in range(1, 6):\\n    print("Number:", number)\\n\\nprint("Python is running in your browser.")',
-    loops:'for number in range(1, 11):\\n    print(number, "× 2 =", number * 2)',
-    functions:'def greet(name):\\n    return f"Hello, {name}! Welcome to Python."\\n\\nmessage = greet("Yasin")\\nprint(message)',
-    lists:'scores = [95, 88, 100, 91, 86]\\nprint("Scores:", scores)\\nprint("Total:", sum(scores))\\nprint("Average:", sum(scores) / len(scores))\\nprint("Highest:", max(scores))'
+    welcome:'name = "Student"\n\nprint("Welcome to CodeTHD!")\nprint("Hello,", name)\n\nfor number in range(1, 6):\n    print("Number:", number)\n\nprint("Python is running in your browser.")',
+    loops:'for number in range(1, 11):\n    print(number, "× 2 =", number * 2)',
+    functions:'def greet(name):\n    return f"Hello, {name}! Welcome to Python."\n\nmessage = greet("Coder")\nprint(message)',
+    lists:'scores = [95, 88, 100, 91, 86]\nprint("Scores:", scores)\nprint("Total:", sum(scores))\nprint("Average:", sum(scores) / len(scores))\nprint("Highest:", max(scores))'
   };
   let worker=null;
   let workerReady=null;
@@ -128,7 +128,7 @@ print("Python is running in your browser.")</textarea>
     const out=$('output');
     if(out.querySelector('.muted'))out.textContent='';
     const prefix=kind==='error'?'[ERROR] ':kind==='warn'?'[WARNING] ':kind==='result'?'[RESULT] ':'';
-    out.textContent+=(out.textContent? '\\n':'')+prefix+String(text);
+    out.textContent+=(out.textContent? '\n':'')+prefix+String(text);
     out.scrollTop=out.scrollHeight;
     $('outputType').textContent=kind==='error'?'Error':'Output';
   }
@@ -213,7 +213,7 @@ print("Python is running in your browser.")</textarea>
     });
     return workerReady;
   }
-  async function runCode(){
+  async async function runCode(){
     if(isRunning)return;
     save(false);
     clearOutput('جارٍ تجهيز Python وتشغيل الكود...');
