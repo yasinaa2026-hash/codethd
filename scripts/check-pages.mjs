@@ -19,6 +19,7 @@ const requiredEditorIds = [
   "htmlCode", "cssCode", "jsCode", "runBtn", "saveBtn", "downloadBtn",
   "copyBtn", "resetBtn", "preview", "consoleOutput", "clearConsoleBtn"
 ];
+const requiredPythonIds = ["code", "runBtn", "stopBtn", "downloadBtn", "output", "exampleSelect"];
 
 if (!fs.existsSync(path.join(root, "python-worker.js"))) errors.push("python-worker.js: worker file is missing");
 
@@ -37,6 +38,11 @@ for (const page of pages) {
   if (page === "studio.html") {
     for (const id of requiredEditorIds) {
       if (!seen.has(id)) errors.push(page + ": required editor control #" + id + " is missing");
+    }
+  }
+  if (page === "python.html") {
+    for (const id of requiredPythonIds) {
+      if (!seen.has(id)) errors.push(page + ": required Python control #" + id + " is missing");
     }
   }
 
